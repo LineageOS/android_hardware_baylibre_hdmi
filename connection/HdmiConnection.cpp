@@ -223,7 +223,7 @@ void HdmiConnection::threadLoop() {
 
             if (ev.event == CEC_EVENT_STATE_CHANGE) {
                 bool connected = (ev.state_change.phys_addr != CEC_PHYS_ADDR_INVALID);
-                handleHotplugEvent(connected, 1);  // portId = 1 for Yukawa
+                handleHotplugEvent(connected, 1);  // portId = 1
             }
         }
     }
@@ -232,7 +232,7 @@ void HdmiConnection::threadLoop() {
 }
 
 HdmiConnection::HdmiConnection() {
-    ALOGD("Initializing HDMI Connection HAL for Yukawa");
+    ALOGD("Initializing HDMI Connection HAL");
     mCallback = nullptr;
     mDeathRecipient = ndk::ScopedAIBinder_DeathRecipient(nullptr);
 

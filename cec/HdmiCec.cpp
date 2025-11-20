@@ -565,7 +565,7 @@ void HdmiCec::threadLoop() {
 }
 
 HdmiCec::HdmiCec() {
-    ALOGD("Initializing HDMI CEC HAL for Yukawa");
+    ALOGD("Initializing HDMI CEC HAL");
     mCallback = nullptr;
     mDeathRecipient = ndk::ScopedAIBinder_DeathRecipient(nullptr);
 

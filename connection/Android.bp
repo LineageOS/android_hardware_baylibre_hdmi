@@ -19,7 +19,7 @@ package {
 
 cc_binary {
     name: "android.hardware.tv.hdmi.connection-service.generic",
-    vintf_fragments: ["android.hardware.tv.hdmi.connection-service.xml"],
+    vintf_fragments: ["android.hardware.tv.hdmi.connection-service.generic.xml"],
     relative_install_path: "hw",
     vendor: true,
     cflags: [
@@ -27,7 +27,7 @@ cc_binary {
         "-Wextra",
         "-Werror",
     ],
-    init_rc: ["android.hardware.tv.hdmi.connection-service.rc"],
+    init_rc: ["android.hardware.tv.hdmi.connection-service.generic.rc"],
     srcs: [
         "service.cpp",
         "HdmiConnection.cpp",
