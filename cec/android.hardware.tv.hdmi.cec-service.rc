@@ -1,4 +1,4 @@
-service vendor.cec-yukawa /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.yukawa
+service vendor.cec-amlogic /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.amlogic
     interface aidl android.hardware.tv.hdmi.cec.IHdmiCec/default
     class hal
     user system

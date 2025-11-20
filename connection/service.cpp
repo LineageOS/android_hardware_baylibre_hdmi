@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022 The Android Open Source Project
+ * Copyright (C) 2025 BayLibre, SAS.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,27 +15,27 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.connection-service-shim"
+#define LOG_TAG "android.hardware.tv.hdmi.connection-service-yukawa"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
-#include <hidl/HidlTransportSupport.h>
 #include <utils/Log.h>
-#include "HdmiConnectionMock.h"
+#include "HdmiConnection.h"
 
-using android::hardware::tv::hdmi::connection::implementation::HdmiConnectionMock;
+using android::hardware::tv::hdmi::connection::implementation::HdmiConnection;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(1);
     ABinderProcess_startThreadPool();
 
-    std::shared_ptr<HdmiConnectionMock> hdmiAidl = ndk::SharedRefBase::make<HdmiConnectionMock>();
-    const std::string instance = std::string() + HdmiConnectionMock::descriptor + "/default";
+    std::shared_ptr<HdmiConnection> hdmiAidl = ndk::SharedRefBase::make<HdmiConnection>();
+    const std::string instance = std::string() + HdmiConnection::descriptor + "/default";
     binder_status_t status =
             AServiceManager_addService(hdmiAidl->asBinder().get(), instance.c_str());
     CHECK_EQ(status, STATUS_OK);
 
+    ALOGI("HDMI Connection HAL service for Yukawa is ready");
     ABinderProcess_joinThreadPool();
     return 0;
 }
