@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022 The Android Open Source Project
+ * Copyright (C) 2024 BayLibre, SAS.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -36,12 +37,11 @@ using ::aidl::android::hardware::tv::hdmi::connection::IHdmiConnection;
 using ::aidl::android::hardware::tv::hdmi::connection::IHdmiConnectionCallback;
 using ::aidl::android::hardware::tv::hdmi::connection::Result;
 
-#define HDMI_MSG_IN_FIFO "/dev/hdmi_in_pipe"
-#define MESSAGE_BODY_MAX_LENGTH 4
+#define CEC_DEVICE_PATH "/dev/cec0"
 
-struct HdmiConnectionMock : public BnHdmiConnection {
-    HdmiConnectionMock();
-    ~HdmiConnectionMock();
+struct HdmiConnection : public BnHdmiConnection {
+    HdmiConnection();
+    ~HdmiConnection();
     ::ndk::ScopedAStatus getPortInfo(std::vector<HdmiPortInfo>* _aidl_return) override;
     ::ndk::ScopedAStatus isConnected(int32_t portId, bool* _aidl_return) override;
     ::ndk::ScopedAStatus setCallback(
@@ -49,33 +49,30 @@ struct HdmiConnectionMock : public BnHdmiConnection {
     ::ndk::ScopedAStatus setHpdSignal(HpdSignal signal, int32_t portId) override;
     ::ndk::ScopedAStatus getHpdSignal(int32_t portId, HpdSignal* _aidl_return) override;
 
-    void printEventBuf(const char* msg_buf, int len);
-
   private:
     static void* __threadLoop(void* data);
     void threadLoop();
-    int readMessageFromFifo(unsigned char* buf, int msgCount);
-    void handleHotplugMessage(unsigned char* msgBuf);
+    int initCecDevice();
+    void handleHotplugEvent(bool connected, int32_t portId);
     void stopThread();
-
-  private:
     static void serviceDied(void* cookie);
+
     std::shared_ptr<IHdmiConnectionCallback> mCallback;
 
-    // Variables for the virtual HDMI hal impl
+    // CEC device file descriptor
+    int mCecFd = -1;
+    int mExitFd = -1;
+
+    // Port information
     std::vector<HdmiPortInfo> mPortInfos;
     std::vector<bool> mPortConnectionStatus;
+    std::vector<HpdSignal> mHpdSignal;
 
     // Port configuration
     uint16_t mPhysicalAddress = 0xFFFF;
     int mTotalPorts = 1;
 
-    // HPD Signal being used
-    std::vector<HpdSignal> mHpdSignal;
-
-    // Testing variables
-    // Input file descriptor
-    int mInputFile;
+    // Thread management
     bool mHdmiThreadRun = true;
     pthread_t mThreadId = 0;
 
