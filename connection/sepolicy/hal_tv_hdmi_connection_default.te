@@ -10,3 +10,6 @@ allow hal_tv_hdmi_connection_default cec_device:chr_file rw_file_perms;
 # Allow access to HDMI properties
 get_prop(hal_tv_hdmi_connection_default, hdmi_config_prop)
 get_prop(hal_tv_hdmi_connection_default, vendor_default_prop)
+
+# Suppress spurious denials for default_prop (read-only access)
+dontaudit hal_tv_hdmi_connection_default default_prop:file { getattr map open read };
