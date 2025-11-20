@@ -19,8 +19,11 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <pthread.h>
+#include <string.h>
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
@@ -142,7 +145,7 @@ ScopedAStatus HdmiCec::addLogicalAddress(CecLogicalAddress addr, Result* _aidl_r
     laddrs.cec_version = mCecVersion;
     laddrs.vendor_id = mCecVendorId;
 
-    // Map logical address to type
+    // Map logical address to type based on CEC spec
     int logAddr = static_cast<int>(addr);
     switch (logAddr) {
         case 0:  // TV
@@ -152,22 +155,22 @@ ScopedAStatus HdmiCec::addLogicalAddress(CecLogicalAddress addr, Result* _aidl_r
             break;
         case 1:
         case 2:
-        case 3:  // Recording
+        case 9:  // Recording Device 1, 2, 3
             prim_type = CEC_OP_PRIM_DEVTYPE_RECORD;
             la_type = CEC_LOG_ADDR_TYPE_RECORD;
             all_dev_types = CEC_OP_ALL_DEVTYPE_RECORD;
             break;
-        case 4:
-        case 5:
+        case 3:
         case 6:
-        case 7:  // Tuner
+        case 7:
+        case 10:  // Tuner 1, 2, 3, 4
             prim_type = CEC_OP_PRIM_DEVTYPE_TUNER;
             la_type = CEC_LOG_ADDR_TYPE_TUNER;
             all_dev_types = CEC_OP_ALL_DEVTYPE_TUNER;
             break;
+        case 4:
         case 8:
-        case 9:
-        case 10:  // Playback
+        case 11:  // Playback Device 1, 2, 3
             prim_type = CEC_OP_PRIM_DEVTYPE_PLAYBACK;
             la_type = CEC_LOG_ADDR_TYPE_PLAYBACK;
             all_dev_types = CEC_OP_ALL_DEVTYPE_PLAYBACK;
@@ -178,7 +181,7 @@ ScopedAStatus HdmiCec::addLogicalAddress(CecLogicalAddress addr, Result* _aidl_r
             la_type = CEC_LOG_ADDR_TYPE_AUDIOSYSTEM;
             all_dev_types = CEC_OP_ALL_DEVTYPE_AUDIOSYSTEM;
             break;
-        case 11:  // Processor/Switch
+        case 14:  // Processor/Switch (Specific Use)
             prim_type = CEC_OP_PRIM_DEVTYPE_PROCESSOR;
             la_type = CEC_LOG_ADDR_TYPE_SPECIFIC;
             all_dev_types = CEC_OP_ALL_DEVTYPE_SWITCH;
@@ -464,22 +467,18 @@ void HdmiCec::handleCecMessage(unsigned char* msgBuf, int msgSize) {
 }
 
 void HdmiCec::handleHotplugEvent(bool connected) {
-    if (mCallback == nullptr) {
-        return;
-    }
-
-    ALOGD("Hotplug event: %s", connected ? "connected" : "disconnected");
+    ALOGD("Hotplug event detected: %s", connected ? "connected" : "disconnected");
 
     // Update physical address
+    // Note: Hotplug callbacks are handled by the Connection HAL, not CEC HAL
     uint16_t addr = 0xFFFF;
     if (mCecFd >= 0) {
         int ret = ioctl(mCecFd, CEC_ADAP_G_PHYS_ADDR, &addr);
         if (ret == 0) {
             mPhysicalAddress = addr;
+            ALOGD("Physical address updated to 0x%04x", mPhysicalAddress);
         }
     }
-
-    mCallback->onHotplugEvent(connected, 1);  // port_id = 1
 }
 
 void* HdmiCec::__threadLoop(void* user) {

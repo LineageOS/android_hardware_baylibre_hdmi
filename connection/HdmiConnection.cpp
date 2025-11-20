@@ -18,8 +18,11 @@
 #define LOG_TAG "android.hardware.tv.hdmi.connection"
 
 #include <android-base/logging.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <pthread.h>
+#include <string.h>
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
