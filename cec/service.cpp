@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022 The Android Open Source Project
+ * Copyright (C) 2024 BayLibre, SAS.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,27 +15,27 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.cec-service-shim"
+#define LOG_TAG "android.hardware.tv.hdmi.cec-service-yukawa"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
-#include <hidl/HidlTransportSupport.h>
 #include <utils/Log.h>
-#include "HdmiCecMock.h"
+#include "HdmiCec.h"
 
-using android::hardware::tv::hdmi::cec::implementation::HdmiCecMock;
+using android::hardware::tv::hdmi::cec::implementation::HdmiCec;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(1);
     ABinderProcess_startThreadPool();
 
-    std::shared_ptr<HdmiCecMock> hdmiCecAidl = ndk::SharedRefBase::make<HdmiCecMock>();
-    const std::string instance = std::string() + HdmiCecMock::descriptor + "/default";
+    std::shared_ptr<HdmiCec> hdmiCecAidl = ndk::SharedRefBase::make<HdmiCec>();
+    const std::string instance = std::string() + HdmiCec::descriptor + "/default";
     binder_status_t status =
             AServiceManager_addService(hdmiCecAidl->asBinder().get(), instance.c_str());
     CHECK_EQ(status, STATUS_OK);
 
+    ALOGI("HDMI CEC HAL service for Yukawa is ready");
     ABinderProcess_joinThreadPool();
     return 0;
 }
