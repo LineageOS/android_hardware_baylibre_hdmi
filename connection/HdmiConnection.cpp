@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.connection-yukawa"
+#define LOG_TAG "android.hardware.tv.hdmi.connection"
 
 #include <android-base/logging.h>
 #include <fcntl.h>

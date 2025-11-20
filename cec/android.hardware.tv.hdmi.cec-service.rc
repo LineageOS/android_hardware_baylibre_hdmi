@@ -1,4 +1,4 @@
-service vendor.cec-amlogic /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.amlogic
+service vendor.cec-generic /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.generic
     interface aidl android.hardware.tv.hdmi.cec.IHdmiCec/default
     class hal
     user system

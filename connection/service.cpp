@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.connection-service-yukawa"
+#define LOG_TAG "android.hardware.tv.hdmi.connection-service"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
@@ -35,7 +35,7 @@ int main() {
             AServiceManager_addService(hdmiAidl->asBinder().get(), instance.c_str());
     CHECK_EQ(status, STATUS_OK);
 
-    ALOGI("HDMI Connection HAL service for Yukawa is ready");
+    ALOGI("HDMI Connection HAL service is ready");
     ABinderProcess_joinThreadPool();
     return 0;
 }

@@ -18,7 +18,7 @@ package {
 }
 
 cc_binary {
-    name: "android.hardware.tv.hdmi.connection-service.amlogic",
+    name: "android.hardware.tv.hdmi.connection-service.generic",
     vintf_fragments: ["android.hardware.tv.hdmi.connection-service.xml"],
     relative_install_path: "hw",
     vendor: true,

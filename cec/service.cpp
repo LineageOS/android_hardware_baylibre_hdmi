@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2022 The Android Open Source Project
- * Copyright (C) 2024 BayLibre, SAS.
+ * Copyright (C) 2025 BayLibre, SAS.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.cec-service-yukawa"
+#define LOG_TAG "android.hardware.tv.hdmi.cec-service"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
@@ -35,7 +35,7 @@ int main() {
             AServiceManager_addService(hdmiCecAidl->asBinder().get(), instance.c_str());
     CHECK_EQ(status, STATUS_OK);
 
-    ALOGI("HDMI CEC HAL service for Yukawa is ready");
+    ALOGI("HDMI CEC HAL service is ready");
     ABinderProcess_joinThreadPool();
     return 0;
 }

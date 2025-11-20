@@ -1,4 +1,4 @@
-service vendor.hdmi-amlogic /vendor/bin/hw/android.hardware.tv.hdmi.connection-service.amlogic
+service vendor.hdmi-generic /vendor/bin/hw/android.hardware.tv.hdmi.connection-service.generic
     interface aidl android.hardware.tv.hdmi.connection.IHdmiConnection/default
     class hal
     user system
