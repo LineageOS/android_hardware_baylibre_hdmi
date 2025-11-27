@@ -1,4 +1,4 @@
-service vendor.cec-generic /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.generic
+service vendor.cec-baylibre /vendor/bin/hw/android.hardware.tv.hdmi.cec-service.baylibre
     interface aidl android.hardware.tv.hdmi.cec.IHdmiCec/default
     class hal
     user system
